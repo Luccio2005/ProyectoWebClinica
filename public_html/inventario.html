@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Panel del personal de Clínica Raíz para administrar los productos de la farmacia.">
+    <meta name="keywords" content="Clínica Raíz, inventario de farmacia, salud, Arequipa">
+    <meta name="author" content="Clínica Raíz">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de farmacia - Clínica Raíz</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="pagina-servicio pagina-nueva pagina-inventario">
+    <!-- ENCABEZADO CON NAVBAR (Flexbox) -->
+    <header class="encabezado">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Imagenes/logohospital1.jpg" alt="Logo Clínica Raíz" class="img-responsive logo-img">
+                </a>
+                <b>Clínica Raíz</b>
+            </div>
+            <nav class="navbar" aria-label="Menú principal">
+            <a href="index.html">Inicio</a>
+            <a href="citas.html">Reservar cita</a>
+            <a href="consultas.html">Consulta de salud</a>
+            <a href="farmacia.html">Farmacia</a>
+            <a href="medicos.html">Médicos</a>
+            <a href="blog.html">Blog</a>
+            <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- CABECERA DE LA PÁGINA -->
+        <section class="cabecera-pagina">
+            <p class="etiqueta-pagina">PANEL DEL PERSONAL</p>
+            <h1>Inventario de farmacia</h1>
+            <p>Agrega, busca, edita, elimina y ordena los productos que ven los pacientes en la farmacia.</p>
+        </section>
+
+        <section class="contenedor-pagina">
+
+            <!-- AVISO DEL PANEL -->
+            <div class="card aviso-personal">
+                <p><strong>Panel del personal.</strong> Lo que guardes aquí se ve al instante en la
+                    <a href="farmacia.html">farmacia</a>: precios, stock, productos nuevos y eliminados.</p>
+            </div>
+
+            <!-- RESUMEN CON LOS CÁLCULOS DE LA CLASE -->
+            <div class="resumen-inventario">
+                <div class="card dato-inventario"><strong id="res-productos">0</strong><span>Productos</span></div>
+                <div class="card dato-inventario"><strong id="res-unidades">0</strong><span>Unidades en stock</span></div>
+                <div class="card dato-inventario"><strong id="res-valor">S/ 0.00</strong><span>Valor del inventario</span></div>
+                <div class="card dato-inventario"><strong id="res-agotarse">0</strong><span>Agotados o por agotarse</span></div>
+                <div class="card dato-inventario"><strong id="res-promedio">S/ 0.00</strong><span>Precio promedio</span></div>
+                <div class="card dato-inventario"><strong id="res-proyeccion">S/ 0.00</strong><span>Valor en 2 años (inflación 3&nbsp;% anual)</span></div>
+            </div>
+
+            <div class="inventario-grid">
+                <!-- FORMULARIO: INSERTAR / EDITAR -->
+                <form class="card form-producto" id="form-producto" novalidate>
+                    <h2 id="titulo-formulario">Agregar producto</h2>
+                    <div class="campos-dobles">
+                        <div class="campo">
+                            <label for="inv-codigo">Código</label>
+                            <input type="text" id="inv-codigo" maxlength="4" placeholder="P017">
+                        </div>
+                        <div class="campo">
+                            <label for="inv-categoria">Categoría</label>
+                            <select id="inv-categoria">
+                                <option value="">Elige una categoría</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="inv-nombre">Nombre del producto</label>
+                        <input type="text" id="inv-nombre" maxlength="60" placeholder="Ej. Mascarillas KN95">
+                    </div>
+                    <div class="campos-dobles">
+                        <div class="campo">
+                            <label for="inv-precio">Precio (S/, con IGV)</label>
+                            <input type="number" id="inv-precio" min="0.10" step="0.10" placeholder="0.00">
+                        </div>
+                        <div class="campo">
+                            <label for="inv-stock">Stock (unidades)</label>
+                            <input type="number" id="inv-stock" min="0" step="1" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="inv-descripcion">Descripción</label>
+                        <textarea id="inv-descripcion" maxlength="150" placeholder="Para qué sirve el producto"></textarea>
+                    </div>
+                    <label class="casilla">
+                        <input type="checkbox" id="inv-receta">
+                        <span>Requiere receta médica</span>
+                    </label>
+                    <div class="botones-formulario">
+                        <button type="submit" class="boton-nuevo" id="boton-guardar-producto">Agregar producto</button>
+                        <button type="button" class="boton-secundario-nuevo oculto" id="boton-cancelar-edicion">Cancelar edición</button>
+                    </div>
+                </form>
+
+                <!-- REPORTE POR CATEGORÍA (MATRIZ) -->
+                <div class="card reporte-inventario">
+                    <h2>Reporte por categoría</h2>
+                    <table class="tabla-inventario tabla-reporte">
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Productos</th>
+                                <th>Unidades</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-reporte"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Valor total del inventario</td>
+                                <td id="total-reporte">S/ 0.00</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <h2>Comparar con el catálogo original</h2>
+                    <p class="resultado-comparacion" id="resultado-comparacion"></p>
+                    <button type="button" class="boton-secundario-nuevo" id="boton-restaurar">Restaurar catálogo original</button>
+                </div>
+            </div>
+
+            <!-- BUSCAR Y ORDENAR -->
+            <div class="barra-inventario">
+                <form class="busqueda-inventario" id="form-busqueda">
+                    <div class="campo">
+                        <label for="buscar-por">Buscar por</label>
+                        <select id="buscar-por">
+                            <option value="nombre">Nombre</option>
+                            <option value="codigo">Código</option>
+                        </select>
+                    </div>
+                    <div class="campo campo-texto">
+                        <label for="texto-busqueda">Texto a buscar</label>
+                        <input type="search" id="texto-busqueda" placeholder="Ej. crema o P003">
+                    </div>
+                    <button type="submit" class="boton-nuevo">Buscar</button>
+                    <button type="button" class="boton-secundario-nuevo" id="boton-mostrar-todo">Mostrar todo</button>
+                </form>
+                <div class="orden-inventario">
+                    <div class="campo">
+                        <label for="orden-criterio">Ordenar por</label>
+                        <select id="orden-criterio">
+                            <option value="codigo">Código</option>
+                            <option value="nombre">Nombre</option>
+                            <option value="precio">Precio</option>
+                            <option value="stock">Stock</option>
+                            <option value="valor">Valor en stock</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="orden-sentido">Sentido</label>
+                        <select id="orden-sentido">
+                            <option value="asc">Ascendente</option>
+                            <option value="desc">Descendente</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA: MOSTRAR -->
+            <div class="card contenedor-tabla">
+                <p class="contador-inventario" id="contador-inventario"></p>
+                <table class="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Valor</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-inventario"></tbody>
+                </table>
+                <p class="mensaje-vacio oculto" id="sin-productos">No hay productos con esa búsqueda.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <p>© 2026 Clínica Raíz. Todos los derechos reservados.</p>
+        <p>
+            <a href="preguntas-frecuentes.html">Preguntas frecuentes</a> &nbsp; | &nbsp;
+            <a href="libro-reclamaciones.html">Libro de reclamaciones</a> &nbsp; | &nbsp;
+            <a href="contacto.html">Contacto</a> &nbsp; | &nbsp;
+            <a href="index.html">Inicio</a>
+        </p>
+    </footer>
+
+    <script src="js/comun.js"></script>
+    <script src="js/inventario.js"></script>
+</body>
+</html>

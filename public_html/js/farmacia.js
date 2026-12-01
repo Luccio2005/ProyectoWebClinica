@@ -51,6 +51,16 @@ const productos = [
     new Producto("P016", "Botiquín de Primeros Auxilios", 55, "auxilios", 8, false, "Imagenes/producto16.webp", "Kit básico para atención de pequeñas emergencias.")
 ];
 
+// [p] INTEGRACIÓN con inventario.js (entrega 4): si el personal guardó cambios
+// en el inventario, la farmacia muestra esos productos en vez de la lista fija
+let productosDelInventario = leerDatos("productos", null);
+if (productosDelInventario !== null) {
+    productos.length = 0;                         // se vacía el arreglo (sigue siendo el mismo const)
+    productosDelInventario.forEach(function (p) {
+        productos.push(new Producto(p.codigo, p.nombre, p.precio, p.categoria, p.stock, p.requiereReceta, p.imagen, p.descripcion));
+    });
+}
+
 let carrito = leerDatos("carrito", []);
 
 

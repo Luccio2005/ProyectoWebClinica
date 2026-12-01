@@ -305,7 +305,43 @@ function cerrarSesion() {
 }
 
 
+// ---------- ACCESO DEL PERSONAL (entrega 4) ----------
+// Agrega "Acceso personal" al pie de todas las páginas. Pide el código
+// de empleado con prompt antes de abrir el inventario (inventario.html).
+
+const CODIGO_PERSONAL = "RAIZ2026";
+
+function agregarAccesoPersonal() {
+    let pie = document.querySelector("footer");
+    if (pie === null || document.body.classList.contains("pagina-inventario")) {
+        return;
+    }
+    let enlace = crearEnlaceMenu("Acceso personal", "inventario.html", "enlace-personal");
+    enlace.onclick = function (evento) {
+        evento.preventDefault();
+        entrarPanelPersonal();
+    };
+    let parrafo = document.createElement("p");
+    parrafo.className = "acceso-personal";
+    parrafo.appendChild(enlace);
+    pie.appendChild(parrafo);
+}
+
+function entrarPanelPersonal() {
+    let codigo = prompt("Panel del personal\nIngresa tu código de empleado (demo: RAIZ2026):");
+    if (codigo === null) {
+        return;                                    // canceló
+    }
+    if (codigo.trim().toUpperCase() === CODIGO_PERSONAL) {
+        window.location.href = "inventario.html";
+    } else {
+        alert("Código incorrecto. Solo el personal de la clínica puede entrar al inventario.");
+    }
+}
+
+
 // ---------- Se ejecuta en todas las páginas ----------
 iniciarMenuResponsive();
 mostrarSesion();
 actualizarContadorCarrito();
+agregarAccesoPersonal();

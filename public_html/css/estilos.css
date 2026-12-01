@@ -5958,3 +5958,333 @@ button.boton-secundario {
 .pagina-mis-pedidos .controles-pedidos input {
     flex: 1 1 220px;
 }
+
+
+/* =====================================================
+   INVENTARIO DE FARMACIA (inventario.html) - ENTREGA 4
+   ===================================================== */
+
+.pagina-inventario .aviso-personal {
+    margin-bottom: 22px;
+    padding: 16px 22px;
+    border-left: 6px solid darkcyan;
+    background-color: azure;
+    color: darkslategray;
+}
+
+.pagina-inventario .aviso-personal p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.pagina-inventario .aviso-personal a {
+    color: darkcyan;
+    font-weight: bold;
+}
+
+/* Resumen: 6 tarjetas con los cálculos de la clase (Grid) */
+.pagina-inventario .resumen-inventario {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.pagina-inventario .dato-inventario {
+    padding: 18px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.pagina-inventario .dato-inventario:hover {
+    transform: translateY(-3px);
+}
+
+.pagina-inventario .dato-inventario strong {
+    display: block;
+    color: darkcyan;
+    font-size: 26px;
+}
+
+.pagina-inventario .dato-inventario span {
+    color: slategray;
+    font-size: 13px;
+}
+
+/* Formulario y reporte lado a lado */
+.pagina-inventario .inventario-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.pagina-inventario .form-producto,
+.pagina-inventario .reporte-inventario {
+    min-width: 0;                     /* deja que la columna se achique en el celular */
+    padding: 24px 26px;
+}
+
+.pagina-inventario .form-producto h2,
+.pagina-inventario .reporte-inventario h2 {
+    margin: 0 0 18px;
+    color: darkcyan;
+    font-size: 21px;
+}
+
+.pagina-inventario .reporte-inventario h2 + .resultado-comparacion {
+    margin-top: 0;
+}
+
+.pagina-inventario .reporte-inventario h2:not(:first-child) {
+    margin-top: 26px;
+}
+
+.pagina-inventario .campo textarea {
+    min-height: 80px;
+}
+
+.pagina-inventario .botones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagina-inventario input[readonly] {
+    background-color: whitesmoke;
+    color: gray;
+}
+
+/* Comparación con el catálogo original */
+.pagina-inventario .resultado-comparacion {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pagina-inventario .resultado-comparacion.iguales {
+    background-color: honeydew;
+    color: seagreen;
+}
+
+.pagina-inventario .resultado-comparacion.distintos {
+    background-color: lightyellow;
+    color: darkgoldenrod;
+}
+
+/* Barra de búsqueda y orden (Flexbox) */
+.pagina-inventario .barra-inventario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 24px;
+}
+
+.pagina-inventario .busqueda-inventario,
+.pagina-inventario .orden-inventario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 12px;
+}
+
+.pagina-inventario .busqueda-inventario .campo {
+    min-width: 130px;
+}
+
+.pagina-inventario .busqueda-inventario .campo-texto {
+    min-width: 220px;
+}
+
+.pagina-inventario .busqueda-inventario button {
+    margin-bottom: 18px;
+}
+
+.pagina-inventario .busqueda-inventario .boton-nuevo {
+    padding: 11px 22px;
+}
+
+.pagina-inventario .orden-inventario .campo {
+    min-width: 150px;
+}
+
+/* Tablas */
+.pagina-inventario .contenedor-tabla {
+    padding: 8px;
+    overflow-x: auto;
+}
+
+.pagina-inventario .contador-inventario {
+    margin: 8px 10px;
+    color: slategray;
+    font-size: 13px;
+}
+
+.pagina-inventario .tabla-inventario {
+    width: 100%;
+    font-size: 14px;
+}
+
+.pagina-inventario .tabla-inventario th {
+    padding: 12px 10px;
+    background-color: azure;
+    color: darkcyan;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pagina-inventario .tabla-inventario td {
+    padding: 11px 10px;
+    border-bottom: 1px solid lightcyan;
+    color: darkslategray;
+    transition: background-color 0.5s ease;
+}
+
+.pagina-inventario .tabla-inventario tr {
+    transition: background-color 0.5s ease;
+}
+
+.pagina-inventario .tabla-inventario td:last-child {
+    white-space: nowrap;
+}
+
+.pagina-inventario .tabla-inventario td:last-child button {
+    margin: 2px 4px 2px 0;
+}
+
+.pagina-inventario .tabla-reporte tfoot td {
+    border-bottom: none;
+    color: darkcyan;
+    font-weight: bold;
+}
+
+.pagina-inventario .nombre-producto {
+    color: darkcyan;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pagina-inventario .nombre-producto:hover {
+    text-decoration: underline;
+}
+
+.pagina-inventario .estado-inventario {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pagina-inventario .estado-inventario.disponible {
+    color: seagreen;
+}
+
+.pagina-inventario .estado-inventario.por-agotarse {
+    color: darkorange;
+}
+
+.pagina-inventario .estado-inventario.agotado {
+    color: crimson;
+}
+
+.pagina-inventario .boton-eliminar {
+    padding: 8px 14px;
+    border: 1px solid crimson;
+    border-radius: 20px;
+    background-color: white;
+    color: crimson;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-inventario .boton-eliminar:hover {
+    background-color: mistyrose;
+}
+
+/* El detalle del producto usa saltos de línea */
+.pagina-inventario .ventana-caja p {
+    white-space: pre-line;
+    text-align: left;
+}
+
+@media screen and (max-width: 900px) {
+    .pagina-inventario .inventario-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .pagina-inventario .resumen-inventario {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pagina-inventario .form-producto,
+    .pagina-inventario .reporte-inventario {
+        padding: 20px 16px;
+    }
+
+    .pagina-inventario .tabla-reporte th,
+    .pagina-inventario .tabla-reporte td {
+        padding: 9px 6px;
+        font-size: 13px;
+        white-space: normal;
+    }
+
+    .pagina-inventario .busqueda-inventario,
+    .pagina-inventario .orden-inventario,
+    .pagina-inventario .busqueda-inventario .campo,
+    .pagina-inventario .orden-inventario .campo {
+        width: 100%;
+    }
+
+    /* La tabla principal se convierte en tarjetas, igual que en mis citas */
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) thead {
+        display: none;
+    }
+
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) tr,
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) td {
+        display: block;
+    }
+
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) tr {
+        margin-bottom: 14px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+    }
+
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+    }
+
+    .pagina-inventario .tabla-inventario:not(.tabla-reporte) td::before {
+        content: attr(data-label);
+        color: darkcyan;
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+/* Enlace "Acceso personal" que comun.js agrega al pie de todas las páginas */
+.acceso-personal {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.acceso-personal .enlace-personal {
+    color: inherit;
+    opacity: 0.8;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.acceso-personal .enlace-personal:hover {
+    opacity: 1;
+}
