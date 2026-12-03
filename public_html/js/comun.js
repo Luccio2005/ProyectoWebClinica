@@ -339,8 +339,43 @@ function entrarPanelPersonal() {
     }
 }
 
+// ---------- MODO DEMO (para demostrar): abrir cualquier página con ?demo=1 ----------
+function fechaDemoCita(dias, diasPermitidos) {
+    let fecha = new Date();
+    fecha.setDate(fecha.getDate() + dias);
+    let paso = dias < 0 ? -1 : 1;
+    while (diasPermitidos.indexOf(fecha.getDay()) === -1) {
+        fecha.setDate(fecha.getDate() + paso);
+    }
+    let mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    let dia = String(fecha.getDate()).padStart(2, "0");
+    return fecha.getFullYear() + "-" + mes + "-" + dia;
+}
+
+function fechaDemoPedido(diasAtras) {
+    let fecha = new Date();
+    fecha.setDate(fecha.getDate() - diasAtras);
+    let mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    let dia = String(fecha.getDate()).padStart(2, "0");
+    return dia + "/" + mes + "/" + fecha.getFullYear();
+}
+
+function entrarDemoPorEnlace() {
+    let parametros = new URLSearchParams(window.location.search);
+    let conEnlace = parametros.get("demo") === "1";
+    if (conEnlace) {
+        window.name = "clinica-demo";              // la pestaña recuerda el modo demo al cambiar de página
+    }
+    // En las otras páginas de la misma pestaña solo entra si el navegador no guardó ninguna cuenta
+    if (!conEnlace && (window.name !== "clinica-demo" || obtenerCuentaRegistrada() !== null)) {
+        return;
+    }
+    if (obtenerUsuario() !== null) {
+        return;                                    // ya hay sesión abierta
+    }
 
 // ---------- Se ejecuta en todas las páginas ----------
+entrarDemoPorEnlace();          // tiene que ir primero, antes de mostrarSesion()
 iniciarMenuResponsive();
 mostrarSesion();
 actualizarContadorCarrito();
