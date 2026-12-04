@@ -374,6 +374,72 @@ function entrarDemoPorEnlace() {
         return;                                    // ya hay sesión abierta
     }
 
+    // Cuenta de visitante con la sesión ya abierta
+    let visitante = {
+        nombre: "Usuario Visitante",
+        dni: "00000000",
+        correo: "visitante@clinicaraiz.pe",
+        celular: "900000000",
+        password: "visita",
+        sesionActiva: true
+    };
+    guardarDatos("usuario", visitante);
+
+    // Citas de ejemplo (solo si no hay ninguna guardada)
+    // Días de atención: lunes (1) a sábado (6)
+    if (leerDatos("citas", []).length === 0) {
+        guardarDatos("citas", [
+            {
+                codigo: "CT-0001",
+                paciente: visitante.nombre,
+                especialidad: "Cardiología",
+                medico: "Dra. Marisol Chávez",
+                modalidad: "Presencial",
+                fecha: fechaDemoCita(3, [1, 2, 3, 4, 5, 6]),
+                hora: "10:00",
+                motivo: "Control de presión arterial",
+                precio: 120,
+                estado: "Programada"
+            },
+            {
+                codigo: "CT-0002",
+                paciente: visitante.nombre,
+                especialidad: "Dermatología",
+                medico: "Dra. Lucía Ramos",
+                modalidad: "Virtual",
+                fecha: fechaDemoCita(-10, [1, 2, 3, 4, 5, 6]),
+                hora: "16:00",
+                motivo: "Revisión de alergia en la piel",
+                precio: 100,
+                estado: "Atendida"
+            }
+        ]);
+    }
+
+    // Pedido de ejemplo (solo si no hay ninguno guardado)
+    if (leerDatos("pedidos", []).length === 0) {
+        guardarDatos("pedidos", [
+            {
+                codigo: "HR-000126",
+                fecha: fechaDemoPedido(2),
+                cliente: visitante.nombre,
+                entrega: "Recojo en la clínica",
+                direccion: "",
+                referencia: "",
+                metodoPago: "Yape",
+                productos: [
+                    { codigo: "P003", nombre: "Gel Antibacterial", precio: 12, cantidad: 2, stock: 30, imagen: "Imagenes/producto3.webp" },
+                    { codigo: "P005", nombre: "Vitamina C", precio: 18, cantidad: 1, stock: 5, imagen: "Imagenes/producto5.jpg" }
+                ],
+                subtotal: 42,
+                envio: 0,
+                total: 42,
+                estado: "En camino"
+            }
+        ]);
+    }
+}
+
 // ---------- Se ejecuta en todas las páginas ----------
 entrarDemoPorEnlace();          // tiene que ir primero, antes de mostrarSesion()
 iniciarMenuResponsive();
